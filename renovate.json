@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>pscheid92/renovate-config"
+    "github>pscheid92/renovate-config",
+    "github>pscheid92/renovate-config:automerge"
   ],
   "ignorePresets": [
     "group:allNonMajor"
@@ -58,10 +59,16 @@
   ],
   "packageRules": [
     {
+      "description": "Only GitHub Actions and compatible crate updates (the rule below) merge themselves. Breaking crate updates, the Rust version and the release build tools are merged by hand",
+      "matchManagers": ["!github-actions"],
+      "automerge": false
+    },
+    {
       "description": "Crate updates Cargo considers compatible come in one pull request. Breaking ones, which include a new minor version of a 0.x crate such as most of the cryptography crates, come one at a time.",
       "matchManagers": ["cargo"],
       "matchIsBreaking": false,
-      "groupName": "compatible crate updates"
+      "groupName": "compatible crate updates",
+      "automerge": true
     }
   ]
 }
